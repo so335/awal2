@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>كأس التقدير - مدرسة المعرفة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Traditional Arabic', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0A1628 0%, #1E3A5F 50%, #0A1628 100%);
+            min-height: 100vh;
+            color: #D4AF37;
+            overflow-x: hidden;
+        }
+        
+        /* الخلفية المتحركة */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 50px 90px, #fff, transparent);
+            animation: twinkle 3s infinite;
+            z-index: 0;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* القسم العام */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+        }
+        
+        /* الهيدر */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .school-name {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .main-title {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 0 30px #D4AF37;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px #D4AF37; }
+            50% { text-shadow: 0 0 50px #D4AF37, 0 0 70px #fff; }
+        }
+        
+        /* معلومات اليوم */
+        .date-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .date-box {
+            background: rgba(30, 58, 95, 0.9);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 15px 25px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .date-label {
+            font-size: 12px;
+            color: #D4AF37;
+            margin-bottom: 5px;
+        }
+        
+        .date-value {
+            font-size: 20px;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .lesson-box {
+            background: linear-gradient(135deg, #D4AF37, #B8960C);
+            color: #0A1628;
+        }
+        
+        .lesson-box .date-label {
+            color: #0A1628;
+            font-weight: bold;
+        }
+        
+        /* زر إضافة يوم جديد بارز */
+        .add-day-btn {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: #fff;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(78, 205, 196, 0.5);
+            transition: all 0.3s;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+        
+        .add-day-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(78, 205, 196, 0.7);
+        }
+        
+        /* عرض فائزات اليوم */
+        .today-winners {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .winner-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid #D4AF37;
+            background: rgba(30, 58, 95, 0.9);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            min-width: 220px;
+            position: relative;
+        }
+        
+        .first-place {
+            transform: scale(1.1);
+            border-width: 4px;
+            background: linear-gradient(180deg, #1E3A5F 0%, #0A1628 100%);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+        }
+        
+        .crown {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        
+        .winner-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .winner-title {
+            font-size: 18px;
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        /* رسالة عدم وجود بيانات */
+        .no-data {
+            text-align: center;
+            padding: 60px;
+            color: #fff;
+            font-size: 24px;
+        }
+        
+        .no-data-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* رسالة الشكر المتجددة */
+        .thanks-section {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .thanks-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(30, 58, 95, 0.9));
+            border: 3px solid #D4AF37;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thanks-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        
+        .thanks-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .thanks-title {
+            font-size: 28px;
+            color: #D4AF37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .refresh-thanks-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .refresh-thanks-btn:hover {
+            background: #D4AF37;
+            color: #0A1628;
+            transform: scale(1.05);
+        }
+        
+        .thanks-text {
+            font-size: 22px;
+            color: #fff;
+            line-height: 2;
+            font-style: italic;
+        }
+        
+        .thanks-quote {
+            font-size: 40px;
+            color: #D4AF37;
+            opacity: 0.3;
+            line-height: 0.5;
+        }
+        
+        /* السجل اليومي */
+        .history-section {
+            background: linear-gradient(180deg, #0A1628 0%, #1E3A5F 50%, #0A1628 100%);
+        }
+        
+        .section-title {
+            font-size: 40px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #D4AF37;
+        }
+        
+        .history-list {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .day-record {
+            background: rgba(30, 58, 95, 0.9);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .day-record:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .day-info {
+            text-align: center;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            padding-left: 20px;
+        }
+        
+        .day-name {
+            font-size: 18px;
+            color: #D4AF37;
+            font-weight: bold;
+        }
+        
+        .day-date {
+            font-size: 14px;
+            color: #fff;
+            margin-top: 5px;
+        }
+        
+        .day-lesson {
+            font-size: 12px;
+            color: #4ecdc4;
+            margin-top: 5px;
+        }
+        
+        .day-winners {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .mini-winner {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(10, 22, 40, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .mini-rank {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .mini-name {
+            font-size: 16px;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .mini-title {
+            font-size: 12px;
+            color: #D4AF37;
+            margin-top: 5px;
+        }
+        
+        /* التقرير الأسبوعي */
+        .weekly-report {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(30, 58, 95, 0.9));
+            border: 3px solid #D4AF37;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            width: 90%;
+            max-width: 800px;
+        }
+        
+        .report-title {
+            font-size: 28px;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .stat-rank {
+            font-size: 24px;
+            margin-left: 15px;
+        }
+        
+        .stat-info {
+            flex: 1;
+        }
+        
+        .stat-name {
+            font-size: 20px;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .stat-count {
+            font-size: 14px;
+            color: #D4AF37;
+        }
+        
+        .stat-bar {
+            width: 200px;
+            height: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4AF37, #fff);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+        
+        /* الأزرار العائمة */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #D4AF37;
+            color: #0A1628;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+        
+        /* نافذة الإضافة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: linear-gradient(180deg, #1E3A5F 0%, #0A1628 100%);
+            border: 3px solid #D4AF37;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 15px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            color: #D4AF37;
+        }
+        
+        .close-btn {
+            font-size: 30px;
+            color: #D4AF37;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #fff;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #D4AF37;
+            border-radius: 10px;
+            background: rgba(10, 22, 40, 0.8);
+            color: #fff;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .winners-form {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .position-row {
+            background: rgba(30, 58, 95, 0.8);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 50px 1fr;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .position-icon {
+            font-size: 30px;
+            text-align: center;
+        }
+        
+        .position-inputs {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .save-btn {
+            background: #4ecdc4;
+            color: #0A1628;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .save-btn:hover {
+            background: #fff;
+        }
+        
+        /* إدارة الطالبات */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .student-tag {
+            background: rgba(30, 58, 95, 0.8);
+            border: 1px solid #D4AF37;
+            border-radius: 20px;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .student-tag span {
+            color: #fff;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .add-student-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .add-student-form input {
+            flex: 1;
+        }
+        
+        .add-student-form button {
+            background: #D4AF37;
+            color: #0A1628;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* التذييل */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(10, 22, 40, 0.95);
+            border-top: 3px solid #D4AF37;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: 16px;
+            color: #D4AF37;
+        }
+        
+        /* التمرير السلس */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 32px;
+            }
+            
+            .today-winners {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .first-place {
+                transform: scale(1);
+                order: -1;
+            }
+            
+            .day-record {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .day-info {
+                border-left: none;
+                border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+                padding-left: 0;
+                padding-bottom: 15px;
+            }
+            
+            .thanks-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية المتحركة -->
+    <div class="stars"></div>
+    
+    <!-- قسم اليوم الحالي -->
+    <section id="today" class="section">
+        <div class="header">
+            <div class="school-name">مدرسة المعرفة الثانوية للبنات</div>
+            <h1 class="main-title">🏆 كأس التقدير 🏆</h1>
+            
+            <div class="date-container">
+                <div class="date-box">
+                    <div class="date-label">اليوم</div>
+                    <div class="date-value" id="dayName">---</div>
+                </div>
+                <div class="date-box">
+                    <div class="date-label">التاريخ</div>
+                    <div class="date-value" id="fullDate">---</div>
+                </div>
+                <div class="date-box lesson-box">
+                    <div class="date-label">الحصة</div>
+                    <div class="date-value" id="lessonName">---</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- زر إضافة اليوم -->
+        <button class="add-day-btn" onclick="openAddDay()">
+            ➕ إضافة فائزات اليوم
+        </button>
+        
+        <!-- عرض فائزات اليوم -->
+        <div class="today-winners" id="todayDisplay">
+            <div class="no-data">
+                <div class="no-data-icon">📭</div>
+                لم تُضف فائزات لهذا اليوم بعد<br>
+                <small style="font-size: 16px; opacity: 0.7;">اضغط على الزر أعلاه لإضافة الفائزات</small>
+            </div>
+        </div>
+        
+        <!-- رسالة الشكر المتجددة -->
+        <div class="thanks-section">
+            <div class="thanks-box">
+                <div class="thanks-header">
+                    <button class="refresh-thanks-btn" onclick="refreshThanks()">
+                        🔄 رسالة جديدة
+                    </button>
+                    <h3 class="thanks-title">🌟 رسالة شكر لأولياء الأمور 🌟</h3>
+                </div>
+                <div class="thanks-quote">"</div>
+                <p class="thanks-text" id="thanksMessage">
+                    في كلِّ نجمةٍ تلمعُ في سماءِ ابنتِكم.. تتألّقونَ أنتُمْ بها، 
+                    فأنتُمْ النّورُ الذي يُضيءُ طريقَ النّجاحِ
+                </p>
+                <div class="thanks-quote" style="transform: rotate(180deg); display: inline-block; margin-top: 10px;">"</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم السجل والتقارير -->
+    <section id="history" class="section history-section">
+        <h2 class="section-title">📚 سجل الفائزات</h2>
+        
+        <div class="history-list" id="historyList">
+            <!-- سيتم ملؤها ديناميكياً -->
+        </div>
+        
+        <!-- التقرير الأسبوعي -->
+        <div class="weekly-report">
+            <h3 class="report-title">📊 أكثر الطالبات تكراراً (آخر أسبوعين)</h3>
+            <div class="stats-list" id="weeklyStats">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- التذييل -->
+    <div class="footer">
+        <p><strong>مدرسة المعرفة الثانوية للبنات - قسم اللغة العربية</strong></p>
+        <p>أ. سوزان كليب | أ. جيهان فراج | أ. مردة يوسف بو علي | أ. هنادي علي فارس</p>
+    </div>
+    
+    <!-- زر الإعدادات العائم -->
+    <button class="fab" onclick="openSettings()" title="إدارة الطالبات">⚙️</button>
+    
+    <!-- نافذة إضافة يوم جديد -->
+    <div id="addDayModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📅 إضافة فائزات جديدة</h2>
+                <button class="close-btn" onclick="closeAddDay()">×</button>
+            </div>
+            
+            <div class="form-group">
+                <label>التاريخ:</label>
+                <input type="date" id="inputDate">
+            </div>
+            
+            <div class="form-group">
+                <label>المادة / الحصة:</label>
+                <select id="inputLesson">
+                    <option value="النحو">النحو</option>
+                    <option value="الصرف">الصرف</option>
+                    <option value="البلاغة">البلاغة</option>
+                    <option value="الأدب">الأدب</option>
+                    <option value="القراءة">القراءة</option>
+                    <option value="الإملاء">الإملاء</option>
+                    <option value="الخط">الخط العربي</option>
+                    <option value="النقد">النقد الأدبي</option>
+                    <option value="الأدب الجاهلي">الأدب الجاهلي</option>
+                    <option value="الأدب الحديث">الأدب الحديث</option>
+                </select>
+            </div>
+            
+            <div class="winners-form">
+                <div class="position-row">
+                    <div class="position-icon">🥇</div>
+                    <div class="position-inputs">
+                        <select id="winner1">
+                            <option value="">اختر الطالبة الأولى...</option>
+                        </select>
+                        <input type="text" id="title1" placeholder="لقبها (مثال: نجمة النحو)" value="نجمة اللغة العربية">
+                    </div>
+                </div>
+                
+                <div class="position-row">
+                    <div class="position-icon">🥈</div>
+                    <div class="position-inputs">
+                        <select id="winner2">
+                            <option value="">اختر الطالبة الثانية...</option>
+                        </select>
+                        <input type="text" id="title2" placeholder="لقبها (مثال: نجمة الإعراب)" value="نجمة الإبداع">
+                    </div>
+                </div>
+                
+                <div class="position-row">
+                    <div class="position-icon">🥉</div>
+                    <div class="position-inputs">
+                        <select id="winner3">
+                            <option value="">اختر الطالبة الثالثة...</option>
+                        </select>
+                        <input type="text" id="title3" placeholder="لقبها (مثال: نجمة المثابرة)" value="نجمة المثابرة">
+                    </div>
+                </div>
+            </div>
+            
+            <button class="save-btn" onclick="saveDay()">
+                💾 حفظ في السجل
+            </button>
+        </div>
+    </div>
+    
+    <!-- نافذة إدارة الطالبات -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">👥 إدارة الطالبات</h2>
+                <button class="close-btn" onclick="closeSettings()">×</button>
+            </div>
+            
+            <div class="form-group">
+                <label>إضافة طالبة جديدة:</label>
+                <div class="add-student-form">
+                    <input type="text" id="newStudentName" placeholder="اسم الطالبة">
+                    <button onclick="addStudent()">إضافة</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>الطالبات المسجلات:</label>
+                <div class="students-grid" id="studentsList">
+                    <!-- سيتم ملؤها ديناميكياً -->
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #D4AF37;">
+                <button class="save-btn" onclick="exportData()" style="background: #D4AF37; margin-bottom: 10px;">
+                    📥 حفظ نسخة احتياطية
+                </button>
+                <button class="save-btn" onclick="document.getElementById('importFile').click()" style="background: #666;">
+                    📤 استعادة نسخة سابقة
+                </button>
+                <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(this)">
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // البيانات
+        let students = JSON.parse(localStorage.getItem('appreciation_students')) || [];
+        let records = JSON.parse(localStorage.getItem('appreciation_records')) || [];
+        
+        // أيام الأسبوع
+        const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        
+        // رسائل الشكر المتجددة (5 رسائل مختلفة)
+        const thanksMessages = [
+            "في كلِّ نجمةٍ تلمعُ في سماءِ ابنتِكم.. تتألّقونَ أنتُمْ بها، فأنتُمْ النّورُ الذي يُضيءُ طريقَ النّجاحِ",
+            
+            "وراء كل طالبة مجتهدة.. أب وأم يدعمانها بكل حبٍ وتفانٍ.. شكراً لثقتكم الغالية",
+            
+            "التربيةُ مشاعلُ تتناثرُ بينَ البيتِ والمدرسةِ.. ونحنُ نشكرُكم على تفاعلكم الإيجابيّ المستمرّ",
+            
+            "النجاحُ ليسَ وِحدةً.. بل هوَ ثمرةُ تعاونٍ حقيقيٍّ بينَ البيتِ والمدرسةِ.. شكراً لأنكم شركاؤنا",
+            
+            "أبناؤُنا ينظرونَ إلينا.. فلنكنْ لهمُ القدوةَ الحسنةَ.. نشكرُ اهتمامَكم البالغَ بتحصيلِ بناتِكم"
+        ];
+        
+        let currentThanksIndex = 0;
+        
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTodayDisplay();
+            renderTodayWinners();
+            renderHistory();
+            renderWeeklyReport();
+            updateStudentsSelects();
+            
+            // تعيين تاريخ اليوم في النموذج
+            document.getElementById('inputDate').valueAsDate = new Date();
+        });
+        
+        // تحديث عرض اليوم الحالي
+        function updateTodayDisplay() {
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            const todayRecord = records.find(r => r.date === todayStr);
+            
+            document.getElementById('dayName').textContent = days[today.getDay()];
+            document.getElementById('fullDate').textContent = today.toLocaleDateString('ar-SA');
+            document.getElementById('lessonName').textContent = todayRecord ? todayRecord.lesson : 'لم تُضف حصة';
+        }
+        
+        // عرض فائزات اليوم
+        function renderTodayWinners() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayRecord = records.find(r => r.date === today);
+            const container = document.getElementById('todayDisplay');
+            
+            if (!todayRecord) {
+                container.innerHTML = `
+                    <div class="no-data">
+                        <div class="no-data-icon">📭</div>
+                        لم تُضف فائزات لهذا اليوم بعد<br>
+                        <small style="font-size: 16px; opacity: 0.7;">اضغط على الزر أعلاه لإضافة الفائزات</small>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            const positions = [
+                { pos: 2, icon: '🥈', class: '' },
+                { pos: 1, icon: '👑', class: 'first-place' },
+                { pos: 3, icon: '🥉', class: '' }
+            ];
+            
+            positions.forEach(p => {
+                const winner = todayRecord.winners.find(w => w.position === p.pos);
+                if (winner) {
+                    const student = students.find(s => s.id === winner.studentId);
+                    if (student) {
+                        html += `
+                            <div class="winner-card ${p.class}">
+                                <div class="crown">${p.icon}</div>
+                                <div class="winner-name">${student.name}</div>
+                                <div class="winner-title">${winner.title}</div>
+                            </div>
+                        `;
+                    }
+                }
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // تجديد رسالة الشكر
+        function refreshThanks() {
+            currentThanksIndex = (currentThanksIndex + 1) % thanksMessages.length;
+            const message = thanksMessages[currentThanksIndex];
+            
+            // تأثير الانتقال
+            const element = document.getElementById('thanksMessage');
+            element.style.opacity = '0';
+            
+            setTimeout(() => {
+                element.textContent = message;
+                element.style.opacity = '1';
+            }, 300);
+        }
+        
+        // عرض السجل
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            
+            if (records.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #fff; padding: 40px;">لا يوجد سجل بعد</div>';
+                return;
+            }
+            
+            // ترتيب من الأحدث للأقدم
+            const sorted = [...records].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            container.innerHTML = sorted.map(record => {
+                const date = new Date(record.date);
+                const dayName = days[date.getDay()];
+                
+                return `
+                    <div class="day-record">
+                        <div class="day-info">
+                            <div class="day-name">${dayName}</div>
+                            <div class="day-date">${date.toLocaleDateString('ar-SA')}</div>
+                            <div class="day-lesson">${record.lesson}</div>
+                        </div>
+                        <div class="day-winners">
+                            ${record.winners.sort((a, b) => a.position - b.position).map(w => {
+                                const student = students.find(s => s.id === w.studentId);
+                                if (!student) return '';
+                                const icons = ['', '👑', '🥈', '🥉'];
+                                return `
+                                    <div class="mini-winner">
+                                        <div class="mini-rank">${icons[w.position]}</div>
+                                        <div class="mini-name">${student.name}</div>
+                                        <div class="mini-title">${w.title}</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // عرض التقرير الأسبوعي
+        function renderWeeklyReport() {
+            const container = document.getElementById('weeklyStats');
+            
+            // آخر أسبوعين
+            const twoWeeksAgo = new Date();
+            twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+            
+            // حساب التكرار
+            let frequency = {};
+            records.forEach(record => {
+                if (new Date(record.date) >= twoWeeksAgo) {
+                    record.winners.forEach(w => {
+                        if (!frequency[w.studentId]) {
+                            frequency[w.studentId] = 0;
+                        }
+                        frequency[w.studentId]++;
+                    });
+                }
+            });
+            
+            // ترتيب
+            let sorted = Object.entries(frequency)
+                .map(([id, count]) => ({
+                    student: students.find(s => s.id === id),
+                    count
+                }))
+                .filter(item => item.student)
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 5); // Top 5 only
+            
+            if (sorted.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #fff;">لا توجد بيانات كافية</div>';
+                return;
+            }
+            
+            const maxCount = sorted[0].count;
+            
+            container.innerHTML = sorted.map((item, index) => {
+                const percentage = (item.count / maxCount) * 100;
+                const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+                return `
+                    <div class="stat-item">
+                        <span class="stat-rank">${medals[index]}</span>
+                        <div class="stat-info">
+                            <div class="stat-name">${item.student.name}</div>
+                            <div class="stat-count">${item.count} مرات في المراكز المتقدمة</div>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: ${percentage}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // فتح نافذة إضافة يوم
+        function openAddDay() {
+            document.getElementById('addDayModal').style.display = 'flex';
+            updateStudentsSelects();
+        }
+        
+        function closeAddDay() {
+            document.getElementById('addDayModal').style.display = 'none';
+        }
+        
+        // حفظ اليوم
+        function saveDay() {
+            const date = document.getElementById('inputDate').value;
+            const lesson = document.getElementById('inputLesson').value;
+            
+            if (!date) {
+                alert('الرجاء اختيار التاريخ');
+                return;
+            }
+            
+            const winners = [];
+            const positions = [
+                { select: 'winner1', title: 'title1', pos: 1 },
+                { select: 'winner2', title: 'title2', pos: 2 },
+                { select: 'winner3', title: 'title3', pos: 3 }
+            ];
+            
+            positions.forEach(p => {
+                const studentId = document.getElementById(p.select).value;
+                const title = document.getElementById(p.title).value || 'نجمة اللغة العربية';
+                
+                if (studentId) {
+                    winners.push({
+                        position: p.pos,
+                        studentId: studentId,
+                        title: title
+                    });
+                }
+            });
+            
+            if (winners.length === 0) {
+                alert('الرجاء اختيار فائزة واحدة على الأقل');
+                return;
+            }
+            
+            // التحقق من عدم التكرار
+            const existingIndex = records.findIndex(r => r.date === date);
+            const newRecord = {
+                date,
+                lesson,
+                winners,
+                id: Date.now()
+            };
+            
+            if (existingIndex >= 0) {
+                if (confirm('يوجد سجل لهذا اليوم. هل تريد استبداله؟')) {
+                    records[existingIndex] = newRecord;
+                } else {
+                    return;
+                }
+            } else {
+                records.push(newRecord);
+            }
+            
+            saveData();
+            closeAddDay();
+            
+            // تحديث العرض
+            updateTodayDisplay();
+            renderTodayWinners();
+            renderHistory();
+            renderWeeklyReport();
+            
+            // رسالة نجاح
+            alert('✅ تم حفظ الفائزات بنجاح!');
+            
+            // الانتقال للسجل
+            document.getElementById('history').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // إدارة الطالبات
+        function openSettings() {
+            document.getElementById('settingsModal').style.display = 'flex';
+            renderStudentsList();
+        }
+        
+        function closeSettings() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+        
+        function addStudent() {
+            const input = document.getElementById('newStudentName');
+            const name = input.value.trim();
+            
+            if (!name) return;
+            
+            students.push({
+                id: Date.now().toString(),
+                name: name
+            });
+            
+            saveData();
+            input.value = '';
+            renderStudentsList();
+            updateStudentsSelects();
+        }
+        
+        function deleteStudent(id) {
+            if (!confirm('حذف هذه الطالبة؟')) return;
+            
+            students = students.filter(s => s.id !== id);
+            
+            // إزالتها من السجلات
+            records.forEach(r => {
+                r.winners = r.winners.filter(w => w.studentId !== id);
+            });
+            
+            saveData();
+            renderStudentsList();
+            updateStudentsSelects();
+            renderTodayWinners();
+            renderHistory();
+            renderWeeklyReport();
+        }
+        
+        function renderStudentsList() {
+            const container = document.getElementById('studentsList');
+            
+            if (students.length === 0) {
+                container.innerHTML = '<div style="color: #fff;">لا توجد طالبات</div>';
+                return;
+            }
+            
+            container.innerHTML = students.map(s => `
+                <div class="student-tag">
+                    <span>${s.name}</span>
+                    <button class="delete-btn" onclick="deleteStudent('${s.id}')">×</button>
+                </div>
+            `).join('');
+        }
+        
+        function updateStudentsSelects() {
+            const selects = ['winner1', 'winner2', 'winner3'];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                const currentValue = select.value;
+                
+                select.innerHTML = '<option value="">اختر الطالبة...</option>' +
+                    students.map(s => `
+                        <option value="${s.id}" ${s.id === currentValue ? 'selected' : ''}>
+                            ${s.name}
+                        </option>
+                    `).join('');
+            });
+        }
+        
+        // حفظ واستعادة البيانات
+        function saveData() {
+            localStorage.setItem('appreciation_students', JSON.stringify(students));
+            localStorage.setItem('appreciation_records', JSON.stringify(records));
+        }
+        
+        function exportData() {
+            const data = { students, records, date: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        }
+        
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.students && data.records) {
+                        students = data.students;
+                        records = data.records;
+                        saveData();
+                        location.reload();
+                    }
+                } catch (err) {
+                    alert('ملف غير صالح');
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        // إغلاق النوافذ بالنقر خارجها
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
